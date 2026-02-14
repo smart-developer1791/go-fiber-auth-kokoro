@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💕 Kokoro Login ~ Happy Valentine's Day</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Quicksand:wght@400;500;600;700&display=swap");
+
+      .font-kawaii {
+        font-family: "M PLUS Rounded 1c", "Quicksand", sans-serif;
+      }
+
+      @keyframes float-heart {
+        0%,
+        100% {
+          transform: translateY(0) rotate(var(--rotation));
+        }
+        50% {
+          transform: translateY(-20px) rotate(calc(var(--rotation) + 10deg));
+        }
+      }
+
+      @keyframes petal-fall {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0.3;
+        }
+      }
+
+      @keyframes sparkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          box-shadow:
+            0 0 20px rgba(255, 105, 180, 0.3),
+            0 0 40px rgba(255, 182, 193, 0.2);
+        }
+        50% {
+          box-shadow:
+            0 0 40px rgba(255, 105, 180, 0.5),
+            0 0 80px rgba(255, 182, 193, 0.4);
+        }
+      }
+
+      @keyframes bounce-in {
+        0% {
+          transform: scale(0.3);
+          opacity: 0;
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        70% {
+          transform: scale(0.9);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes wiggle {
+        0%,
+        100% {
+          transform: rotate(-3deg);
+        }
+        50% {
+          transform: rotate(3deg);
+        }
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        10% {
+          transform: scale(1.1);
+        }
+        20% {
+          transform: scale(1);
+        }
+        30% {
+          transform: scale(1.1);
+        }
+        40% {
+          transform: scale(1);
+        }
+      }
+
+      .float-heart {
+        animation: float-heart 3s ease-in-out infinite;
+      }
+
+      .petal {
+        animation: petal-fall linear infinite;
+      }
+
+      .sparkle {
+        animation: sparkle 2s ease-in-out infinite;
+      }
+
+      .card-glow {
+        animation: pulse-glow 3s ease-in-out infinite;
+      }
+
+      .bounce-in {
+        animation: bounce-in 0.6s ease-out;
+      }
+
+      .wiggle {
+        animation: wiggle 0.5s ease-in-out;
+      }
+
+      .heartbeat {
+        animation: heartbeat 1.5s ease-in-out infinite;
+      }
+
+      .kawaii-input:focus {
+        transform: scale(1.02);
+      }
+
+      .kawaii-btn:hover {
+        transform: translateY(-3px) scale(1.02);
+      }
+
+      .kawaii-btn:active {
+        transform: translateY(0) scale(0.98);
+      }
+
+      .gradient-bg {
+        background: linear-gradient(
+          135deg,
+          #fff0f3 0%,
+          #ffd6e0 25%,
+          #ffb3c6 50%,
+          #ff8fab 75%,
+          #fb6f92 100%
+        );
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(20px);
+        border: 2px solid rgba(255, 182, 193, 0.5);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen gradient-bg font-kawaii overflow-x-hidden relative">
+    <!-- Floating Hearts Background -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <template x-data x-for="i in 15">
+        <div
+          class="absolute float-heart text-pink-400 opacity-60"
+          :style="`left: ${Math.random() * 100}%; top: ${Math.random() * 100}%; 
+                          --rotation: ${Math.random() * 30 - 15}deg;
+                          animation-delay: ${Math.random() * 3}s;
+                          font-size: ${1 + Math.random() * 2}rem;`"
+        >
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+            />
+          </svg>
+        </div>
+      </template>
+    </div>
+
+    <!-- Rose Petals -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <template x-data x-for="i in 20">
+        <div
+          class="absolute petal"
+          :style="`left: ${Math.random() * 100}%; 
+                          animation-duration: ${8 + Math.random() * 12}s;
+                          animation-delay: ${Math.random() * 8}s;`"
+        >
+          <svg
+            class="w-4 h-4 text-rose-400 opacity-70"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <ellipse
+              cx="12"
+              cy="12"
+              rx="4"
+              ry="8"
+              transform="rotate(45 12 12)"
+            />
+          </svg>
+        </div>
+      </template>
+    </div>
+
+    <!-- Sparkles -->
+    <div class="fixed inset-0 pointer-events-none">
+      <template x-data x-for="i in 25">
+        <div
+          class="absolute sparkle text-yellow-300"
+          :style="`left: ${Math.random() * 100}%; top: ${Math.random() * 100}%;
+                          animation-delay: ${Math.random() * 4}s;`"
+        >
+          ✦
+        </div>
+      </template>
+    </div>
+
+    <!-- Cute Cupid -->
+    <div class="fixed top-8 right-8 text-6xl heartbeat hidden md:block">💘</div>
+    <div class="fixed bottom-8 left-8 text-5xl wiggle hidden md:block">
+      🐰💕
+    </div>
+
+    <!-- Main Content -->
+    <div
+      class="min-h-screen flex items-center justify-center p-4 relative z-10"
+      x-data="loginForm()"
+    >
+      <div class="w-full max-w-md bounce-in">
+        <!-- Cute Header -->
+        <div class="text-center mb-8">
+          <div class="text-6xl mb-4 heartbeat inline-block">💕</div>
+          <h1 class="text-4xl font-bold text-pink-600 mb-2">Kokoro Login</h1>
+          <p class="text-pink-500 text-lg">Happy Valentine's Day! ♡</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="glass-card rounded-3xl p-8 card-glow">
+          <form @submit.prevent="submitLogin" class="space-y-6">
+            <!-- Email Field -->
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 text-pink-600 font-medium">
+                <span>💌</span>
+                <span>Email</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="email"
+                  x-model="email"
+                  @blur="validateField('login_email', email)"
+                  @input="clearError('email')"
+                  :class="{'border-red-400 bg-red-50': errors.email, 
+                                            'border-green-400 bg-green-50': validated.email,
+                                            'border-pink-300': !errors.email && !validated.email}"
+                  class="kawaii-input w-full px-5 py-4 rounded-2xl border-2 focus:outline-none focus:border-pink-500 focus:ring-4 focus:ring-pink-200 transition-all duration-300 text-gray-700 text-lg"
+                  placeholder="your@email.com"
+                />
+                <div class="absolute right-4 top-1/2 -translate-y-1/2 text-xl">
+                  <span x-show="validated.email" class="text-green-500">✓</span>
+                  <span x-show="errors.email" class="text-red-500">✗</span>
+                </div>
+              </div>
+              <p
+                x-show="errors.email"
+                x-text="errors.email"
+                class="text-red-500 text-sm flex items-center gap-1"
+              ></p>
+            </div>
+
+            <!-- Password Field -->
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 text-pink-600 font-medium">
+                <span>🔐</span>
+                <span>Password</span>
+              </label>
+              <div class="relative">
+                <input
+                  :type="showPassword ? 'text' : 'password'"
+                  x-model="password"
+                  @input="clearError('password')"
+                  :class="{'border-red-400 bg-red-50': errors.password,
+                                            'border-pink-300': !errors.password}"
+                  class="kawaii-input w-full px-5 py-4 rounded-2xl border-2 focus:outline-none focus:border-pink-500 focus:ring-4 focus:ring-pink-200 transition-all duration-300 text-gray-700 text-lg pr-14"
+                  placeholder="••••••••"
+                />
+                <button
+                  type="button"
+                  @click="showPassword = !showPassword"
+                  class="absolute right-4 top-1/2 -translate-y-1/2 text-xl text-pink-400 hover:text-pink-600 transition-colors"
+                >
+                  <span x-show="!showPassword">👁️</span>
+                  <span x-show="showPassword">🙈</span>
+                </button>
+              </div>
+              <p
+                x-show="errors.password"
+                x-text="errors.password"
+                class="text-red-500 text-sm"
+              ></p>
+            </div>
+
+            <!-- General Error -->
+            <div
+              x-show="errors.general"
+              class="p-4 bg-red-100 border-2 border-red-300 rounded-2xl text-red-600 text-center"
+            >
+              <span x-text="errors.general"></span> 💔
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              :disabled="loading"
+              class="kawaii-btn w-full py-4 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xl font-bold rounded-2xl hover:from-pink-600 hover:to-rose-600 focus:outline-none focus:ring-4 focus:ring-pink-300 transition-all duration-300 disabled:opacity-50 shadow-lg shadow-pink-300/50"
+            >
+              <span
+                x-show="!loading"
+                class="flex items-center justify-center gap-2"
+              >
+                <span>Login with Love</span>
+                <span class="text-2xl">💕</span>
+              </span>
+              <span
+                x-show="loading"
+                class="flex items-center justify-center gap-2"
+              >
+                <svg
+                  class="animate-spin h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                  ></circle>
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  ></path>
+                </svg>
+                <span>Sending love...</span>
+              </span>
+            </button>
+          </form>
+
+          <!-- Register Link -->
+          <div class="mt-8 text-center">
+            <p class="text-pink-500">Don't have an account yet?</p>
+            <a
+              href="/register"
+              class="inline-flex items-center gap-2 mt-2 text-lg font-bold text-pink-600 hover:text-rose-600 transition-colors"
+            >
+              <span>Join the Love Club</span>
+              <span class="text-xl">💝</span>
+            </a>
+          </div>
+
+          <!-- Demo Credentials -->
+          <div
+            class="mt-6 p-4 bg-pink-100/50 rounded-2xl border border-pink-200"
+          >
+            <p class="text-center text-pink-600 font-medium mb-2">
+              🎀 Demo Account 🎀
+            </p>
+            <p class="text-center text-pink-500 text-sm">
+              <span class="font-mono">kokoro@valentine.love</span><br />
+              <span class="font-mono">love2024</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center mt-6 text-pink-500/80 text-sm">
+          Made with 💕 for Valentine's Day 2024
+        </p>
+      </div>
+    </div>
+
+    <script>
+      function loginForm() {
+        return {
+          email: "",
+          password: "",
+          showPassword: false,
+          loading: false,
+          errors: {},
+          validated: {},
+
+          clearError(field) {
+            delete this.errors[field];
+            delete this.validated[field];
+          },
+
+          async validateField(field, value) {
+            if (!value.trim()) return;
+
+            try {
+              const res = await fetch("/api/validate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ field, value }),
+              });
+              const data = await res.json();
+
+              const actualField = field === "login_email" ? "email" : field;
+
+              if (data.success) {
+                delete this.errors[actualField];
+                this.validated[actualField] = true;
+              } else {
+                this.errors[actualField] = data.message;
+                delete this.validated[actualField];
+              }
+            } catch (e) {
+              console.error(e);
+            }
+          },
+
+          async submitLogin() {
+            this.loading = true;
+            this.errors = {};
+
+            try {
+              const res = await fetch("/api/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  email: this.email,
+                  password: this.password,
+                }),
+              });
+
+              const data = await res.json();
+
+              if (data.success) {
+                window.location.href = "/dashboard";
+              } else {
+                if (data.field && data.field !== "general") {
+                  this.errors[data.field] = data.message;
+                } else {
+                  this.errors.general = data.message;
+                }
+              }
+            } catch (e) {
+              this.errors.general = "Connection error. Please try again.";
+            } finally {
+              this.loading = false;
+            }
+          },
+        };
+      }
+    </script>
+  </body>
+</html>

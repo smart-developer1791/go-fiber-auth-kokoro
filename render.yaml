@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: go-fiber-auth-kokoro
+    env: go
+    plan: free
+    buildCommand: |
+      if [ ! -f go.mod ]; then
+        go mod init kokoro-auth
+      fi
+      go mod tidy
+      go build -o kokoro-auth .
+    startCommand: ./kokoro-auth
